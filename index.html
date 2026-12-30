@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover scholarships, internships, fellowships and career opportunities for Nigerian students and young professionals.">
+  <title>OpportunityBridge Africa | Find Your Next Opportunity</title>
+
+  <style>
+    :root {
+      --green: #164e43;
+      --green-dark: #103b33;
+      --teal: #dceee8;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --text: #25342f;
+      --muted: #738078;
+      --border: #e7ebe7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #16846c;
+    }
+
+    .nav-button {
+      background: var(--green);
+      color: white;
+      padding: 10px 17px;
+      border-radius: 7px;
+    }
+
+    .hero {
+      background: var(--green-dark);
+      color: white;
+      padding: 85px 7%;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: #a9d8c8;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 55px);
+      line-height: 1.15;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .hero p {
+      color: #d5e6df;
+      max-width: 570px;
+      margin: 20px auto 30px;
+      font-size: 16px;
+    }
+
+    .search-box {
+      max-width: 650px;
+      margin: auto;
+      display: flex;
+      background: white;
+      padding: 7px;
+      border-radius: 9px;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .search-box button {
+      background: #d9eee5;
+      color: var(--green);
+      border: none;
+      border-radius: 6px;
+      padding: 12px 22px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-heading {
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      font-size: 27px;
+      color: var(--green-dark);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .category {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 25px 18px;
+      transition: 0.2s;
+    }
+
+    .category:hover {
+      border-color: #7cb9a5;
+      transform: translateY(-3px);
+    }
+
+    .category .emoji {
+      font-size: 28px;
+    }
+
+    .category h3 {
+      margin-top: 12px;
+      color: var(--green);
+      font-size: 16px;
+    }
+
+    .category p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .opportunities {
+      background: #f0f4ef;
+    }
+
+    .opportunity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .opportunity-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 23px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--green);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .opportunity-card h3 {
+      font-size: 17px;
+      margin: 14px 0 8px;
+    }
+
+    .opportunity-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .opportunity-card a {
+      display: inline-block;
+      margin-top: 17px;
+      color: var(--green);
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .empty {
+      color: var(--muted);
+      grid-column: 1 / -1;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .cta {
+      text-align: center;
+      background: var(--green);
+      color: white;
+    }
+
+    .cta h2 {
+      font-size: 28px;
+    }
+
+    .cta p {
+      color: #d4e6df;
+      max-width: 550px;
+      margin: 12px auto 22px;
+    }
+
+    .cta a {
+      display: inline-block;
+      background: white;
+      color: var(--green);
+      padding: 12px 23px;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #102f29;
+      color: #d0dfd9;
+      padding: 30px 7%;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 750px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      nav {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .hero {
+        padding: 65px 6%;
+      }
+
+      section {
+        padding: 48px 6%;
+      }
+
+      .categories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .opportunity-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      nav a:nth-child(2) {
+        display: none;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .search-box button {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="logo">OpportunityBridge</a>
+
+    <nav>
+      <a href="#categories">Explore</a>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#about">About</a>
+      <a href="#submit" class="nav-button">Share an Opportunity</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Your future. Your next move.</div>
+
+      <h1>Your next opportunity could change everything.</h1>
+
+      <p>
+        Discover scholarships, internships, fellowships and career
+        opportunities designed to help you move forward.
+      </p>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search for opportunities..."
+          aria-label="Search opportunities"
+        >
+        <button onclick="searchOpportunities()">Search</button>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="section-heading">
+        <h2>Explore opportunities</h2>
+        <p>Find opportunities that align with your next move.</p>
+      </div>
+
+      <div class="categories">
+        <a href="#opportunities" class="category" onclick="filterCategory('Scholarship')">
+          <div class="emoji">🎓</div>
+          <h3>Scholarships</h3>
+          <p>Funding for your education.</p>
+        </a>
+
+        <a href="#opportunities" class="category" onclick="filterCategory('Internship')">
+          <div class="emoji">💼</div>
+          <h3>Internships</h3>
+          <p>Gain practical experience.</p>
+        </a>
+
+        <a href="#opportunities" class="category" onclick="filterCategory('Fellowship')">
+          <div class="emoji">🌍</div>
+          <h3>Fellowships</h3>
+          <p>Grow your leadership and skills.</p>
+        </a>
+
+        <a href="#opportunities" class="category" onclick="filterCategory('Remote Job')">
+          <div class="emoji">💻</div>
+          <h3>Remote Jobs</h3>
+          <p>Explore global career opportunities.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="opportunities" class="opportunities">
+      <div class="section-heading">
+        <h2>Explore our directory</h2>
+        <p>Discover opportunities worth exploring.</p>
+      </div>
+
+      <div class="opportunity-grid" id="opportunityGrid">
+        <div class="opportunity-card">
+          <span class="tag">DEMO LISTING</span>
+          <h3>Scholarship opportunity</h3>
+          <p>Example listing. A verified opportunity will be published here.</p>
+        </div>
+
+        <div class="opportunity-card">
+          <span class="tag">DEMO LISTING</span>
+          <h3>Internship opportunity</h3>
+          <p>Example listing. A verified opportunity will be published here.</p>
+        </div>
+
+        <div class="opportunity-card">
+          <span class="tag">DEMO LISTING</span>
+          <h3>Fellowship opportunity</h3>
+          <p>Example listing. A verified opportunity will be published here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading">
+        <h2>Why OpportunityBridge Africa?</h2>
+        <p>
+          We believe access to opportunities should not depend entirely
+          on who you know or where you come from.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta" id="submit">
+      <h2>Know an opportunity worth sharing?</h2>
+      <p>
+        Help someone take their next step. Share useful opportunities
+        with our growing community.
+      </p>
+      <a href="mailto:YOUR_EMAIL@example.com?subject=Opportunity%20Submission">
+        Submit an opportunity
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>OpportunityBridge Africa</strong>
+    <p>A Next Move With Jess initiative.</p>
+    <p>Connecting people to opportunities and their next move.</p>
+    <p>© 2026 OpportunityBridge Africa.</p>
+  </footer>
+
+  <script>
+    function searchOpportunities() {
+      const query = document
+        .getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+      const cards = document.querySelectorAll(".opportunity-card");
+      let found = 0;
+
+      cards.forEach(card => {
+        const matches = card.textContent.toLowerCase().includes(query);
+        card.style.display = matches ? "block" : "none";
+        if (matches) found++;
+      });
+
+      showEmptyMessage(found);
+    }
+
+    function filterCategory(category) {
+      const cards = document.querySelectorAll(".opportunity-card");
+      let found = 0;
+
+      cards.forEach(card => {
+        const matches = card.textContent.toLowerCase()
+          .includes(category.toLowerCase());
+
+        card.style.display = matches ? "block" : "none";
+        if (matches) found++;
+      });
+
+      showEmptyMessage(found);
+    }
+
+    function showEmptyMessage(found) {
+      const grid = document.getElementById("opportunityGrid");
+      const existing = document.getElementById("emptyMessage");
+
+      if (existing) existing.remove();
+
+      if (found === 0) {
+        const message = document.createElement("p");
+        message.id = "emptyMessage";
+        message.className = "empty";
+        message.textContent = "No matching opportunities found yet.";
+        grid.appendChild(message);
+      }
+    }
+
+    document.getElementById("searchInput")
+      .addEventListener("keydown", event => {
+        if (event.key === "Enter") searchOpportunities();
+      });
+  </script>
+
+</body>
+</html>
